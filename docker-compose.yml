@@ -1,0 +1,9 @@
+services:
+  cover-stream:
+    build: .
+    container_name: cover-stream
+    ports:
+      - "4173:4173"
+    volumes:
+      - ./music:/app/music
+    restart: unless-stopped

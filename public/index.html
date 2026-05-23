@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cover Stream</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="player-panel">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Cover Stream</p>
+            <h1>작업곡 라이브러리</h1>
+          </div>
+          <button id="refreshButton" class="icon-button" type="button" title="새로고침" aria-label="새로고침">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <div class="now-playing">
+          <p class="label">Now playing</p>
+          <h2 id="nowTitle">곡을 선택하세요</h2>
+          <p id="nowMeta">music 폴더에 MP3 또는 WAV 파일을 넣으면 목록에 나타납니다.</p>
+        </div>
+
+        <audio id="audio" controls preload="metadata"></audio>
+      </section>
+
+      <section class="library">
+        <div class="toolbar">
+          <label class="search">
+            <span>검색</span>
+            <input id="searchInput" type="search" placeholder="곡명 또는 폴더">
+          </label>
+          <div class="count" id="trackCount">0 tracks</div>
+        </div>
+
+        <div id="emptyState" class="empty">
+          <strong>아직 오디오 파일이 없습니다.</strong>
+          <span>이 프로젝트의 music 폴더에 .mp3 또는 .wav 파일을 넣고 새로고침하세요.</span>
+        </div>
+
+        <ol id="trackList" class="track-list"></ol>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
