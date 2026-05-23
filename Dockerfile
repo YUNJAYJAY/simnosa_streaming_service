@@ -8,6 +8,7 @@ ENV PORT=4173
 COPY server.js ./
 COPY public ./public
 COPY music/.gitkeep ./music/.gitkeep
+COPY data/.gitkeep ./data/.gitkeep
 
 EXPOSE 4173
 

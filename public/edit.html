@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cover Stream 편집</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Cover Stream</a>
+      <nav class="nav">
+        <a href="/">라이브러리</a>
+        <a class="active" href="/edit.html">편집</a>
+      </nav>
+    </header>
+
+    <main class="edit-shell">
+      <section class="edit-header">
+        <p class="eyebrow">Edit metadata</p>
+        <h1>곡 정보 편집</h1>
+        <p>곡마다 표시 이름, 태그, 작업 메모를 저장합니다.</p>
+      </section>
+
+      <section class="library">
+        <div class="toolbar">
+          <label class="search">
+            <span>검색</span>
+            <input id="editSearchInput" type="search" placeholder="곡명, 폴더, 태그">
+          </label>
+          <div class="count" id="editCount">0 tracks</div>
+        </div>
+        <div id="editList" class="edit-list"></div>
+      </section>
+    </main>
+
+    <script src="/edit.js"></script>
+  </body>
+</html>

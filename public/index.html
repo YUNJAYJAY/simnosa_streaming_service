@@ -7,6 +7,14 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
+    <header class="topbar">
+      <a class="brand" href="/">Cover Stream</a>
+      <nav class="nav">
+        <a class="active" href="/">라이브러리</a>
+        <a href="/edit.html">편집</a>
+      </nav>
+    </header>
+
     <main class="shell">
       <section class="player-panel">
         <div class="brand-row">
@@ -23,6 +31,12 @@
           <p class="label">Now playing</p>
           <h2 id="nowTitle">곡을 선택하세요</h2>
           <p id="nowMeta">music 폴더에 MP3 또는 WAV 파일을 넣으면 목록에 나타납니다.</p>
+          <div id="nowTags" class="tag-row"></div>
+        </div>
+
+        <div class="playback-tools">
+          <button id="repeatButton" class="tool-button" type="button" aria-pressed="false">곡 반복 끄기</button>
+          <button id="playPlaylistButton" class="tool-button" type="button">선택 목록 재생</button>
         </div>
 
         <audio id="audio" controls preload="metadata"></audio>
@@ -32,10 +46,21 @@
         <div class="toolbar">
           <label class="search">
             <span>검색</span>
-            <input id="searchInput" type="search" placeholder="곡명 또는 폴더">
+            <input id="searchInput" type="search" placeholder="곡명, 폴더, 태그">
+          </label>
+          <label class="select-field">
+            <span>플레이리스트</span>
+            <select id="playlistSelect">
+              <option value="">전체 곡</option>
+            </select>
           </label>
           <div class="count" id="trackCount">0 tracks</div>
         </div>
+
+        <form id="playlistForm" class="playlist-form">
+          <input id="playlistNameInput" type="text" placeholder="새 플레이리스트 이름">
+          <button type="submit">생성</button>
+        </form>
 
         <div id="emptyState" class="empty">
           <strong>아직 오디오 파일이 없습니다.</strong>
